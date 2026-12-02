@@ -1,6 +1,6 @@
 import { Airbox } from "@airboxhq/api";
 
-const client = new Airbox(process.env.WHATSAPP_API_KEY);
+const client = new Airbox(process.env.AIRBOX_API_KEY);
 
 export async function POST() {
   const { data, error } = await client.messages.send({

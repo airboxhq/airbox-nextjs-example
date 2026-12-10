@@ -1,14 +1,12 @@
-import { Webhook } from "standardwebhooks";
+import { verifyWebhook, WebhookVerificationError } from "@airboxhq/api";
 
 export async function POST(request) {
-  const webhook = new Webhook(process.env.WEBHOOK_SECRET);
-  const body = await request.text();
   let event;
 
   try {
-    event = webhook.verify(body, Object.fromEntries(request.headers));
-  } catch {
-    return new Response(null, { status: 400 });
+    event = await verifyWebhook(await request.text(), request.headers);
+  } catch (error) {
+    return new Response(null, { status: error instanceof WebhookVerificationError ? 400 : 500 });
   }
 
   if (event.type === "message.received") {
